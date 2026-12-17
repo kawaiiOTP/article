@@ -13,14 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileToc = document.querySelector(".article-toc-mobile");
   const mobileTocBox = document.querySelector("#mobile-toc");
 
-  if (!articleBody || !desktopToc || !mobileToc) {
+  if (!articleBody || !contentFrame || !desktopToc || !mobileToc) {
     return;
   }
 
 
-  /* ========================================
-     見出し取得
-  ======================================== */
+  /* 見出し取得 */
 
   const headings = Array.from(
     articleBody.querySelectorAll("h2, h3")
@@ -33,22 +31,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* ========================================
-     ID自動付与
-  ======================================== */
+  /* ID自動付与 */
 
   headings.forEach((heading, index) => {
-
     if (!heading.id) {
       heading.id = `article-heading-${index + 1}`;
     }
-
   });
 
 
-  /* ========================================
-     目次項目生成
-  ======================================== */
+  /* 目次項目生成 */
 
   let sectionNumber = 0;
 
@@ -56,9 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const isH2 = heading.tagName === "H2";
 
-    if (isH2) {
-      sectionNumber++;
-    }
+    if (isH2) sectionNumber++;
 
     const number = isH2
       ? String(sectionNumber).padStart(2, "0")
@@ -79,13 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
     link.append(numberElement, titleElement);
 
     return link;
-
   });
 
 
-  /* ========================================
-     PC・スマホ用目次を生成
-  ======================================== */
+  /* PC・スマホ用目次を生成 */
 
   function renderToc(container) {
 
@@ -101,26 +88,23 @@ document.addEventListener("DOMContentLoaded", () => {
   renderToc(mobileToc);
 
 
-  /* ========================================
-     アクティブ項目の更新
-======================================== */
+  /* アクティブ項目更新 */
 
   function setActiveHeading(id) {
 
     document.querySelectorAll(".article-toc a").forEach(link => {
 
-      const isActive = link.dataset.target === id;
-
-      link.classList.toggle("is-active", isActive);
+      link.classList.toggle(
+        "is-active",
+        link.dataset.target === id
+      );
 
     });
 
   }
 
 
-  /* ========================================
-     目次クリック
-======================================== */
+  /* 目次クリック */
 
   document.querySelectorAll(".article-toc").forEach(toc => {
 
@@ -130,30 +114,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!link) return;
 
-      const target = document.getElementById(
-        link.dataset.target
-      );
+      const target = document.getElementById(link.dataset.target);
 
-      if (!target || !articleBody.contains(target)) {
-        return;
-      }
+      if (!target || !articleBody.contains(target)) return;
 
       event.preventDefault();
 
-      target.scrollIntoView({
-        behavior: window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches ? "auto" : "smooth",
-        block: "start"
-      });
+      const isMobile = window.matchMedia("(max-width: 850px)").matches;
+
+      if (isMobile) {
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      } else {
+
+        const frameRect = contentFrame.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+
+        const scrollTop =
+          contentFrame.scrollTop +
+          targetRect.top -
+          frameRect.top - 24;
+
+        contentFrame.scrollTo({
+          top: scrollTop,
+          behavior: "smooth"
+        });
+
+      }
 
       history.replaceState(null, "", `#${target.id}`);
 
       setActiveHeading(target.id);
 
-      /* スマホでは選択後に目次を閉じる */
-
-      if (window.innerWidth <= 850 && mobileTocBox) {
+      if (isMobile && mobileTocBox) {
         mobileTocBox.open = false;
       }
 
@@ -162,46 +159,60 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* ========================================
-     スクロール位置に応じたハイライト
-======================================== */
+  /* スクロール連動 */
 
-  const observer = new IntersectionObserver(entries => {
+  let observer;
 
-    const visibleEntries = entries
-      .filter(entry => entry.isIntersecting)
-      .sort((a, b) => {
-        return a.boundingClientRect.top - b.boundingClientRect.top;
-      });
+  function createObserver() {
 
-    if (visibleEntries.length === 0) {
-      return;
+    if (observer) observer.disconnect();
+
+    const isMobile = window.matchMedia("(max-width: 850px)").matches;
+
+    observer = new IntersectionObserver(entries => {
+
+      const visibleEntries = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => {
+          return a.boundingClientRect.top - b.boundingClientRect.top;
+        });
+
+      if (visibleEntries.length > 0) {
+        setActiveHeading(visibleEntries[0].target.id);
+      }
+
+    }, {
+
+      root: isMobile ? null : contentFrame,
+      rootMargin: "-15% 0px -70% 0px",
+      threshold: 0
+
+    });
+
+    headings.forEach(heading => observer.observe(heading));
+
+  }
+
+  createObserver();
+
+
+  /* 画面幅が変わった場合に監視領域を更新 */
+
+  let previousMobile = window.matchMedia("(max-width: 850px)").matches;
+
+  window.addEventListener("resize", () => {
+
+    const currentMobile = window.matchMedia("(max-width: 850px)").matches;
+
+    if (currentMobile !== previousMobile) {
+      previousMobile = currentMobile;
+      createObserver();
     }
 
-    setActiveHeading(visibleEntries[0].target.id);
-
-  }, {
-
-    /* PCは中央のスクロール領域、スマホは画面 */
-
-    root: window.matchMedia("(max-width: 850px)").matches
-      ? null
-      : contentFrame,
-
-    rootMargin: "-15% 0px -70% 0px",
-    threshold: 0
-
   });
 
 
-  headings.forEach(heading => {
-    observer.observe(heading);
-  });
-
-
-  /* ========================================
-     初期表示時の目次状態
-======================================== */
+  /* 初期表示 */
 
   const initialHash = decodeURIComponent(
     window.location.hash.replace(/^#/, "")
@@ -212,13 +223,9 @@ document.addEventListener("DOMContentLoaded", () => {
     : null;
 
   if (initialTarget && articleBody.contains(initialTarget)) {
-
     setActiveHeading(initialTarget.id);
-
   } else {
-
     setActiveHeading(headings[0].id);
-
   }
 
 });
