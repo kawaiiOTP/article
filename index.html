@@ -71,6 +71,10 @@
 
   <main class="article-main" id="top">
 
+    <!-- =========================
+         白いスクロールウィンドウ
+    ========================== -->
+
     <div class="content-frame" id="content-scroll">
 
       <div class="article-page-inner">
@@ -108,176 +112,171 @@
 
         <section class="section article-section" id="article">
 
-          <div class="article-layout">
+          <!-- 記事本文 -->
+          <article class="article-content" id="article-content">
 
 
-            <!-- 左側：記事本文 -->
+            <!-- 記事情報 -->
 
-            <article class="article-content" id="article-content">
+            <header class="article-header">
 
-              <!-- 記事情報 -->
+              <p class="eyebrow">ARTICLE / GAME GUIDE</p>
 
-              <header class="article-header">
+              <h2 class="article-title">
+                記事タイトルが入ります
+              </h2>
 
-                <p class="eyebrow">ARTICLE / GAME GUIDE</p>
+              <p class="article-description">
+                ここに記事の概要を記載します。
+                記事の内容を簡潔に紹介する文章を入れてください。
+              </p>
 
-                <h2 class="article-title">
-                  記事タイトルが入ります
-                </h2>
+              <div class="article-meta">
 
-                <p class="article-description">
-                  ここに記事の概要を記載します。
-                  記事の内容を簡潔に紹介する文章を入れてください。
-                </p>
+                <span class="article-category">
+                  GAME GUIDE
+                </span>
 
-                <div class="article-meta">
-
-                  <span class="article-category">
-                    GAME GUIDE
-                  </span>
-
-                  <time datetime="2026-12-17">
-                    2026.12.17
-                  </time>
-
-                </div>
-
-              </header>
-
-
-              <!-- アイキャッチ画像 -->
-
-              <figure class="article-thumbnail">
-                <img
-                  src="./assets/images/article-thumbnail.jpg"
-                  alt="記事のアイキャッチ画像"
-                >
-              </figure>
-
-
-              <!-- スマートフォン用目次 -->
-
-              <details class="article-mobile-toc" id="mobile-toc">
-
-                <summary>
-                  <span class="article-mobile-toc-label">
-                    <span class="material-symbols-rounded" aria-hidden="true">
-                      format_list_bulleted
-                    </span>
-                    CONTENTS
-                  </span>
-
-                  <span class="material-symbols-rounded article-toc-arrow" aria-hidden="true">
-                    expand_more
-                  </span>
-                </summary>
-
-                <nav
-                  class="article-toc article-toc-mobile"
-                  aria-label="記事内目次"
-                ></nav>
-
-              </details>
-
-
-              <!-- =========================
-                   記事本文
-
-                   h2 / h3 を追加すると
-                   右側の目次に自動反映
-              ========================== -->
-
-              <div class="article-body" id="article-body">
-
-                <p>
-                  ここから記事本文が始まります。
-                  導入文や記事の概要などを記載してください。
-                </p>
-
-
-                <h2>最初の見出し</h2>
-
-                <p>
-                  ここに本文を記載します。
-                  文章の長さや段落数に制限はありません。
-                </p>
-
-                <p>
-                  記事内の見出しを追加すると、
-                  右側の目次にも自動で反映されます。
-                </p>
-
-
-                <h3>小見出し</h3>
-
-                <p>
-                  h3を使用すると、目次内では一段下げて表示されます。
-                </p>
-
-
-                <h2>次の見出し</h2>
-
-                <p>
-                  ここに本文を記載します。
-                </p>
-
-
-                <h3>補足の見出し</h3>
-
-                <p>
-                  補足情報や詳細な説明などを記載します。
-                </p>
-
-
-                <h3>もうひとつの小見出し</h3>
-
-                <p>
-                  必要に応じて小見出しを増やすことができます。
-                </p>
-
-
-                <h2>まとめ</h2>
-
-                <p>
-                  記事のまとめや補足事項などを記載します。
-                </p>
+                <time datetime="2026-12-17">
+                  2026.12.17
+                </time>
 
               </div>
 
+            </header>
 
-              <!-- 記事下部 -->
 
-              <footer class="article-content-footer">
+            <!-- アイキャッチ画像 -->
 
-                <span class="footer-sparkle" aria-hidden="true">
-                  ✧　✦　✧
+            <figure class="article-thumbnail">
+
+              <img
+                src="./assets/images/article-thumbnail.jpg"
+                alt="記事のアイキャッチ画像"
+              >
+
+            </figure>
+
+
+            <!-- =========================
+                 スマートフォン用目次
+            ========================== -->
+
+            <details class="article-mobile-toc" id="mobile-toc">
+
+              <summary>
+
+                <span class="article-mobile-toc-label">
+
+                  <span class="material-symbols-rounded" aria-hidden="true">
+                    format_list_bulleted
+                  </span>
+
+                  CONTENTS
+
                 </span>
 
-                <a class="article-back-link" href="./">
-                  <span aria-hidden="true">←</span>
-                  ARTICLE LIST
-                </a>
+                <span
+                  class="material-symbols-rounded article-toc-arrow"
+                  aria-hidden="true"
+                >
+                  expand_more
+                </span>
 
-              </footer>
-
-            </article>
-
-
-            <!-- 右側：固定目次 -->
-
-            <aside class="article-sidebar">
-
-              <p class="toc-title">CONTENTS</p>
+              </summary>
 
               <nav
-                class="toc article-toc article-toc-desktop"
+                class="article-toc article-toc-mobile"
                 aria-label="記事内目次"
               ></nav>
 
-            </aside>
+            </details>
 
 
-          </div>
+            <!-- =========================
+                 記事本文
+
+                 h2 / h3 を追加すると
+                 目次に自動反映されます
+            ========================== -->
+
+            <div class="article-body" id="article-body">
+
+              <p>
+                ここから記事本文が始まります。
+                導入文や記事の概要などを記載してください。
+              </p>
+
+
+              <h2>最初の見出し</h2>
+
+              <p>
+                ここに本文を記載します。
+                文章の長さや段落数に制限はありません。
+              </p>
+
+              <p>
+                記事内の見出しを追加すると、
+                右側の目次にも自動で反映されます。
+              </p>
+
+
+              <h3>小見出し</h3>
+
+              <p>
+                h3を使用すると、目次内では一段下げて表示されます。
+              </p>
+
+
+              <h2>次の見出し</h2>
+
+              <p>
+                ここに本文を記載します。
+              </p>
+
+
+              <h3>補足の見出し</h3>
+
+              <p>
+                補足情報や詳細な説明などを記載します。
+              </p>
+
+
+              <h3>もうひとつの小見出し</h3>
+
+              <p>
+                必要に応じて小見出しを増やすことができます。
+              </p>
+
+
+              <h2>まとめ</h2>
+
+              <p>
+                記事のまとめや補足事項などを記載します。
+              </p>
+
+            </div>
+
+
+            <!-- =========================
+                 記事下部
+            ========================== -->
+
+            <footer class="article-content-footer">
+
+              <span class="footer-sparkle" aria-hidden="true">
+                ✧　✦　✧
+              </span>
+
+              <a class="article-back-link" href="./">
+                <span aria-hidden="true">←</span>
+                ARTICLE LIST
+              </a>
+
+            </footer>
+
+
+          </article>
 
         </section>
 
@@ -298,6 +297,25 @@
       </div>
 
     </div>
+
+
+    <!-- =========================
+         PC用：ウィンドウ外側の目次
+
+         content-frame の外に配置
+    ========================== -->
+
+    <aside class="article-sidebar">
+
+      <p class="toc-title">CONTENTS</p>
+
+      <nav
+        class="toc article-toc article-toc-desktop"
+        aria-label="記事内目次"
+      ></nav>
+
+    </aside>
+
 
   </main>
 
@@ -326,7 +344,7 @@
   <!-- シーズン情報カード -->
   <script src="/js/season-card.js" defer></script>
 
-  <!-- ARTICLE -->
+  <!-- ARTICLE：目次生成・スクロール連動 -->
   <script src="./js/article.js" defer></script>
 
 </body>
