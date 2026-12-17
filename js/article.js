@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      アクティブ項目の更新
-  ======================================== */
+======================================== */
 
   function setActiveHeading(id) {
 
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      目次クリック
-  ======================================== */
+======================================== */
 
   document.querySelectorAll(".article-toc").forEach(toc => {
 
@@ -151,8 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setActiveHeading(target.id);
 
-      // スマホでは選択後に目次を閉じる
-      if (window.innerWidth <= 700 && mobileTocBox) {
+      /* スマホでは選択後に目次を閉じる */
+
+      if (window.innerWidth <= 850 && mobileTocBox) {
         mobileTocBox.open = false;
       }
 
@@ -163,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      スクロール位置に応じたハイライト
-  ======================================== */
+======================================== */
 
   const observer = new IntersectionObserver(entries => {
 
@@ -181,10 +182,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }, {
 
-    root: contentFrame,
+    /* PCは中央のスクロール領域、スマホは画面 */
+
+    root: window.matchMedia("(max-width: 850px)").matches
+      ? null
+      : contentFrame,
 
     rootMargin: "-15% 0px -70% 0px",
-
     threshold: 0
 
   });
@@ -197,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      初期表示時の目次状態
-  ======================================== */
+======================================== */
 
   const initialHash = decodeURIComponent(
     window.location.hash.replace(/^#/, "")
@@ -213,9 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   } else {
 
-    const firstHeading = headings[0];
-
-    setActiveHeading(firstHeading.id);
+    setActiveHeading(headings[0].id);
 
   }
 
