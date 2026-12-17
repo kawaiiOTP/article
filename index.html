@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="kaworia — Eternal Return ARTICLE">
+  <meta name="description" content="kaworia — Eternal Returnの攻略情報やコラムを掲載しています。">
 
-  <title>記事タイトル | kaworia</title>
+  <title>ARTICLE | kaworia</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon.png">
@@ -25,11 +25,11 @@
   <!-- 共通CSS -->
   <link rel="stylesheet" href="/css/style.css">
 
-  <!-- ARTICLE 専用CSS -->
-  <link rel="stylesheet" href="./css/article.css">
+  <!-- 記事一覧専用CSS -->
+  <link rel="stylesheet" href="./css/article-list.css">
 </head>
 
-<body class="article-page">
+<body class="article-list-page">
 
   <!-- =========================
        上部固定ヘッダー
@@ -69,36 +69,28 @@
        メインコンテンツ
   ========================== -->
 
-  <main class="article-main" id="top">
+  <main class="article-list-main">
 
-    <!-- =========================
-         白いスクロールウィンドウ
-    ========================== -->
+    <div class="article-list-frame">
 
-    <div class="content-frame" id="content-scroll">
-
-      <div class="article-page-inner">
+      <div class="article-list-inner">
 
 
         <!-- =========================
              HERO
         ========================== -->
 
-        <section class="hero section article-hero">
+        <section class="hero section article-list-hero">
 
           <p class="eyebrow">ETERNAL RETURN</p>
 
-          <h1 class="article-hero-title">
+          <h1 class="article-list-title">
             ARTICLE
           </h1>
 
-          <p class="article-hero-description">
+          <p class="article-list-description">
             Eternal Returnに関する攻略情報やコラムを掲載しています。
           </p>
-
-          <a class="text-link" href="#article">
-            EXPLORE <span aria-hidden="true">↓</span>
-          </a>
 
           <span class="hero-decoration decor-one" aria-hidden="true">✦</span>
           <span class="hero-decoration decor-two" aria-hidden="true">✧</span>
@@ -107,182 +99,97 @@
 
 
         <!-- =========================
-             ARTICLE CONTENT
+             ARTICLE LIST
         ========================== -->
 
-        <section class="section article-section" id="article">
+        <section class="section article-list-section">
 
-          <!-- 記事本文 -->
-          <article class="article-content" id="article-content">
+          <div class="article-list-heading">
+
+            <div>
+              <p class="eyebrow">READ & DISCOVER</p>
+              <h2>記事一覧</h2>
+            </div>
+
+            <span class="article-list-count">
+              ARTICLES
+            </span>
+
+          </div>
 
 
-            <!-- 記事情報 -->
+          <!-- 記事カード一覧 -->
 
-            <header class="article-header">
+          <div class="article-card-grid">
 
-              <p class="eyebrow">ARTICLE / GAME GUIDE</p>
 
-              <h2 class="article-title">
-                記事タイトルが入ります
-              </h2>
+            <!-- =========================
+                 記事カード：エレナ
+            ========================== -->
 
-              <p class="article-description">
-                ここに記事の概要を記載します。
-                記事の内容を簡潔に紹介する文章を入れてください。
-              </p>
+            <a class="article-card" href="./elena-guide/">
 
-              <div class="article-meta">
+              <figure class="article-card-thumbnail">
 
-                <span class="article-category">
-                  GAME GUIDE
+                <img
+                  src="./assets/images/elena-guide.jpg"
+                  alt="エレナ攻略記事のサムネイル"
+                  loading="lazy"
+                >
+
+              </figure>
+
+              <div class="article-card-content">
+
+                <div class="article-card-meta">
+
+                  <span class="article-card-category">
+                    GAME GUIDE
+                  </span>
+
+                  <time datetime="2026-12-17">
+                    2026.12.17
+                  </time>
+
+                </div>
+
+                <h3 class="article-card-title">
+                  エレナ攻略ガイド
+                </h3>
+
+                <p class="article-card-description">
+                  エレナの立ち回りやスキルの使い方、装備構成などを紹介します。
+                </p>
+
+                <span class="article-card-more">
+                  READ MORE
+                  <span aria-hidden="true">→</span>
                 </span>
-
-                <time datetime="2026-12-17">
-                  2026.12.17
-                </time>
 
               </div>
 
-            </header>
-
-
-            <!-- アイキャッチ画像 -->
-
-            <figure class="article-thumbnail">
-
-              <img
-                src="./assets/images/article-thumbnail.jpg"
-                alt="記事のアイキャッチ画像"
-              >
-
-            </figure>
+            </a>
 
 
             <!-- =========================
-                 スマートフォン用目次
+                 新しい記事はこの下に追加
             ========================== -->
 
-            <details class="article-mobile-toc" id="mobile-toc">
 
-              <summary>
-
-                <span class="article-mobile-toc-label">
-
-                  <span class="material-symbols-rounded" aria-hidden="true">
-                    format_list_bulleted
-                  </span>
-
-                  CONTENTS
-
-                </span>
-
-                <span
-                  class="material-symbols-rounded article-toc-arrow"
-                  aria-hidden="true"
-                >
-                  expand_more
-                </span>
-
-              </summary>
-
-              <nav
-                class="article-toc article-toc-mobile"
-                aria-label="記事内目次"
-              ></nav>
-
-            </details>
+          </div>
 
 
-            <!-- =========================
-                 記事本文
+          <!-- 記事がない場合の案内 -->
 
-                 h2 / h3 を追加すると
-                 目次に自動反映されます
-            ========================== -->
-
-            <div class="article-body" id="article-body">
-
-              <p>
-                ここから記事本文が始まります。
-                導入文や記事の概要などを記載してください。
-              </p>
-
-
-              <h2>最初の見出し</h2>
-
-              <p>
-                ここに本文を記載します。
-                文章の長さや段落数に制限はありません。
-              </p>
-
-              <p>
-                記事内の見出しを追加すると、
-                右側の目次にも自動で反映されます。
-              </p>
-
-
-              <h3>小見出し</h3>
-
-              <p>
-                h3を使用すると、目次内では一段下げて表示されます。
-              </p>
-
-
-              <h2>次の見出し</h2>
-
-              <p>
-                ここに本文を記載します。
-              </p>
-
-
-              <h3>補足の見出し</h3>
-
-              <p>
-                補足情報や詳細な説明などを記載します。
-              </p>
-
-
-              <h3>もうひとつの小見出し</h3>
-
-              <p>
-                必要に応じて小見出しを増やすことができます。
-              </p>
-
-
-              <h2>まとめ</h2>
-
-              <p>
-                記事のまとめや補足事項などを記載します。
-              </p>
-
-            </div>
-
-
-            <!-- =========================
-                 記事下部
-            ========================== -->
-
-            <footer class="article-content-footer">
-
-              <span class="footer-sparkle" aria-hidden="true">
-                ✧　✦　✧
-              </span>
-
-              <a class="article-back-link" href="./">
-                <span aria-hidden="true">←</span>
-                ARTICLE LIST
-              </a>
-
-            </footer>
-
-
-          </article>
+          <p class="article-list-note">
+            今後も攻略情報やコラムを随時追加していきます。
+          </p>
 
         </section>
 
 
         <!-- =========================
-             中央コンテンツ内フッター
+             FOOTER DECORATION
         ========================== -->
 
         <footer class="content-footer">
@@ -297,25 +204,6 @@
       </div>
 
     </div>
-
-
-    <!-- =========================
-         PC用：ウィンドウ外側の目次
-
-         content-frame の外に配置
-    ========================== -->
-
-    <aside class="article-sidebar">
-
-      <p class="toc-title">CONTENTS</p>
-
-      <nav
-        class="toc article-toc article-toc-desktop"
-        aria-label="記事内目次"
-      ></nav>
-
-    </aside>
-
 
   </main>
 
@@ -340,12 +228,7 @@
   ========================== -->
 
   <script src="/js/menu.js" defer></script>
-
-  <!-- シーズン情報カード -->
   <script src="/js/season-card.js" defer></script>
-
-  <!-- ARTICLE：目次生成・スクロール連動 -->
-  <script src="./js/article.js" defer></script>
 
 </body>
 </html>
