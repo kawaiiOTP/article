@@ -1,3 +1,4 @@
+
 /* ========================================
    ARTICLE TOC
    自動目次生成・スクロール連動
@@ -6,9 +7,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   const articleBody = document.querySelector("#article-body");
+  const contentFrame = document.querySelector("#content-scroll");
 
   const desktopToc = document.querySelector(".article-toc-desktop");
   const mobileToc = document.querySelector(".article-toc-mobile");
+  const mobileTocBox = document.querySelector("#mobile-toc");
 
   if (!articleBody || !desktopToc || !mobileToc) {
     return;
@@ -24,14 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   if (headings.length === 0) {
-    document.querySelector(".article-side-right")?.remove();
-    document.querySelector(".article-mobile-toc")?.remove();
+    document.querySelector(".article-sidebar")?.remove();
+    mobileTocBox?.remove();
     return;
   }
 
 
   /* ========================================
-     ID生成
+     ID自動付与
   ======================================== */
 
   headings.forEach((heading, index) => {
@@ -44,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     TOC生成
+     目次項目生成
   ======================================== */
 
   let sectionNumber = 0;
@@ -70,10 +73,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const numberElement = document.createElement("span");
     numberElement.textContent = number;
 
-    const labelElement = document.createElement("span");
-    labelElement.textContent = heading.textContent.trim();
+    const titleElement = document.createElement("span");
+    titleElement.textContent = heading.textContent.trim();
 
-    link.append(numberElement, labelElement);
+    link.append(numberElement, titleElement);
 
     return link;
 
@@ -81,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     PC・スマホ両方に目次を配置
+     PC・スマホ用目次を生成
   ======================================== */
 
   function renderToc(container) {
@@ -89,17 +92,30 @@ document.addEventListener("DOMContentLoaded", () => {
     container.replaceChildren();
 
     tocItems.forEach(item => {
-
-      const clone = item.cloneNode(true);
-
-      container.appendChild(clone);
-
+      container.appendChild(item.cloneNode(true));
     });
 
   }
 
   renderToc(desktopToc);
   renderToc(mobileToc);
+
+
+  /* ========================================
+     アクティブ項目の更新
+  ======================================== */
+
+  function setActiveHeading(id) {
+
+    document.querySelectorAll(".article-toc a").forEach(link => {
+
+      const isActive = link.dataset.target === id;
+
+      link.classList.toggle("is-active", isActive);
+
+    });
+
+  }
 
 
   /* ========================================
@@ -118,7 +134,9 @@ document.addEventListener("DOMContentLoaded", () => {
         link.dataset.target
       );
 
-      if (!target) return;
+      if (!target || !articleBody.contains(target)) {
+        return;
+      }
 
       event.preventDefault();
 
@@ -131,17 +149,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       history.replaceState(null, "", `#${target.id}`);
 
-      document.querySelectorAll(".article-toc a").forEach(item => {
-        item.classList.toggle(
-          "is-active",
-          item.dataset.target === target.id
-        );
-      });
+      setActiveHeading(target.id);
 
       // スマホでは選択後に目次を閉じる
-      const mobileTocBox = document.querySelector("#mobile-toc");
-
-      if (mobileTocBox && window.innerWidth <= 760) {
+      if (window.innerWidth <= 700 && mobileTocBox) {
         mobileTocBox.open = false;
       }
 
@@ -151,10 +162,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     現在位置のハイライト
+     スクロール位置に応じたハイライト
   ======================================== */
-
-  const contentFrame = document.querySelector("#content-scroll");
 
   const observer = new IntersectionObserver(entries => {
 
@@ -164,22 +173,20 @@ document.addEventListener("DOMContentLoaded", () => {
         return a.boundingClientRect.top - b.boundingClientRect.top;
       });
 
-    if (visibleEntries.length === 0) return;
+    if (visibleEntries.length === 0) {
+      return;
+    }
 
-    const activeId = visibleEntries[0].target.id;
-
-    document.querySelectorAll(".article-toc a").forEach(link => {
-
-      const isActive = link.dataset.target === activeId;
-
-      link.classList.toggle("is-active", isActive);
-
-    });
+    setActiveHeading(visibleEntries[0].target.id);
 
   }, {
+
     root: contentFrame,
+
     rootMargin: "-15% 0px -70% 0px",
+
     threshold: 0
+
   });
 
 
@@ -189,42 +196,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     初期表示時のハイライト
+     初期表示時の目次状態
   ======================================== */
 
   const initialHash = decodeURIComponent(
-    window.location.hash.replace("#", "")
+    window.location.hash.replace(/^#/, "")
   );
 
-  if (initialHash) {
+  const initialTarget = initialHash
+    ? document.getElementById(initialHash)
+    : null;
 
-    const initialTarget = document.getElementById(initialHash);
+  if (initialTarget && articleBody.contains(initialTarget)) {
 
-    if (initialTarget && articleBody.contains(initialTarget)) {
-
-      document.querySelectorAll(".article-toc a").forEach(link => {
-
-        link.classList.toggle(
-          "is-active",
-          link.dataset.target === initialHash
-        );
-
-      });
-
-    }
+    setActiveHeading(initialTarget.id);
 
   } else {
 
     const firstHeading = headings[0];
 
-    document.querySelectorAll(".article-toc a").forEach(link => {
-
-      link.classList.toggle(
-        "is-active",
-        link.dataset.target === firstHeading.id
-      );
-
-    });
+    setActiveHeading(firstHeading.id);
 
   }
 
