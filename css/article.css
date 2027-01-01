@@ -38,6 +38,7 @@
   box-sizing: border-box;
 }
 
+
 /* ========================================
    WHITE CONTENT WINDOW
 ======================================== */
@@ -367,12 +368,27 @@
   color: var(--lavender);
 }
 
+/* 目次の番号部分 */
 .article-toc a span:first-child {
   flex: 0 0 auto;
   color: #b6a7c7;
   margin-right: 8px;
 }
 
+/* PC右側の目次だけ番号を星に変更 */
+.article-toc-desktop a span:first-child {
+  font-size: 0;
+}
+
+.article-toc-desktop a span:first-child::before {
+  content: "✦";
+  display: inline-block;
+
+  color: #a38bbd;
+  font-size: 11px;
+}
+
+/* h3のインデント */
 .article-toc a.toc-h3 {
   padding-left: 15px;
   font-size: 9px;
@@ -609,6 +625,12 @@
   }
 
 }
+
+
+/* ========================================
+   INLINE CHARACTER
+======================================== */
+
 .article-body img.inline-character {
   display: inline-block;
   width: 48px;
